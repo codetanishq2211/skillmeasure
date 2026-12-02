@@ -1,70 +1,58 @@
 # Skill Measure AI Platform
 
-A full-stack application that analyzes resumes and generates skill-based quizzes.
+A full-stack skill assessment platform that extracts skills from uploaded PDF resumes and generates tailored multiple-choice quizzes and coding challenges, with student and teacher dashboards.
 
-## Architecture
+## Features
 
-- **Frontend**: HTML/CSS/JavaScript (in `skill-platform/frontend/`)
-- **Node.js Backend**: Express server for file uploads (port 3000)
-- **Python AI Backend**: FastAPI server for resume analysis and quiz generation (port 8000)
+- **Resume Parsing & Skill Extraction:** Extracts text from PDF resumes using PyMuPDF with Tesseract OCR fallback (`pytesseract` + `pdf2image`).
+- **Automated Assessments:** Generates skill-matched technical quizzes and coding challenges via FastAPI.
+- **Role-Based Portal:** Student login (`login.html`), resume upload (`upload.html`), quiz (`quiz.html`), coding assessment (`coding.html`), and teacher analytics dashboard (`teacher-dashboard.html`).
+- **Cloud Deployment Ready:** Configured for multi-service deployment on Render via `render.yaml`.
 
-## Setup Instructions
+## Project Structure
 
-### 1. Python AI Server Setup
+| Path | Description |
+| --- | --- |
+| `skill-platform/frontend/` | Static HTML/CSS/JS frontend served by the Node.js server |
+| `skill-platform/node-server/` | Express server (`server.js`) handling uploads, SQLite persistence, and teacher APIs |
+| `skill-platform/python-ai/` | FastAPI service (`main.py`) for resume parsing, quiz generation, and coding prompts |
+| `render.yaml` | Render deployment blueprint for Node.js and Python services |
+| `.env.example` | Environment variable template |
+
+## Local Setup
+
+### Prerequisites
+
+- Python 3.11+
+- Node.js 18+
+- Tesseract OCR (required for scanned PDF fallback)
+
+### 1. Start the Python AI Service
 
 ```bash
 cd skill-platform/python-ai
+python -m venv .venv
 pip install -r requirements.txt
 python main.py
 ```
 
-The Python server will run on `http://127.0.0.1:8000`
+Runs by default on `http://127.0.0.1:8003` (configurable via `PORT`).
 
-### 2. Node.js Backend Setup
+### 2. Start the Node.js Server
 
 ```bash
 cd skill-platform/node-server
 npm install
-node server.js
+npm start
 ```
 
-The Node server will run on `http://localhost:3000`
+Runs by default on `http://localhost:3000` (configurable via `PORT` and `PYTHON_BACKEND_URL`).
 
-### 3. Frontend
+### 3. Open the App
 
-Open `skill-platform/frontend/upload.html` in your browser.
+Visit `http://localhost:3000/` in your browser.
 
-## Dependencies
+## Privacy & Security Notes
 
-### Python
-- fastapi
-- uvicorn
-- PyMuPDF (fitz)
-- pytesseract
-- pdf2image
-- Pillow
-
-**Note**: For OCR to work, you need to install Tesseract OCR:
-- Windows: Download from https://github.com/UB-Mannheim/tesseract/wiki
-- Mac: `brew install tesseract`
-- Linux: `sudo apt-get install tesseract-ocr`
-
-### Node.js
-- express
-- cors
-- axios
-- multer
-
-## Usage
-
-1. Start both servers (Python on port 8000, Node on port 3000)
-2. Open `upload.html` in your browser
-3. Upload a PDF resume
-4. View detected skills and take the generated quiz
-
-## Troubleshooting
-
-- **Python server not responding**: Make sure it's running on port 8000
-- **No quiz generated**: The resume might not contain skills that match the question bank
-- **OCR not working**: Install Tesseract OCR on your system
-- **File upload fails**: Check that the file is a PDF and under 20MB
+- Uploaded resume PDFs (`uploads/`) and local SQLite databases (`*.db`) are excluded via `.gitignore` and should never be committed to version control.
+- Do not commit `.env` files or personal student records.

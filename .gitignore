@@ -5,12 +5,29 @@ npm-debug.log*
 # Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 .venv/
+.pytest_cache/
 
-# VS Code
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Databases, logs, and user uploads
+*.db
+*.sqlite
+*.sqlite3
+*.log
+uploads/
+skill-platform/node-server/uploads/
+
+# VS Code & IDEs
 .vscode/
+.idea/
 
-# Binaries
+# Binaries & archives
 *.exe
 *.zip
 
